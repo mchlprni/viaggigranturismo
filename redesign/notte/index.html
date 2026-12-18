@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta B · Notte | Viaggi Granturismo</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon/favicon-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0a0d0d;--bg-2:#111616;--card:#151b1b;--line:rgba(255,255,255,.09);--txt:#eef3f2;--muted:#94a3a0;--mint:#97cec5;--mint-2:#5fb3a5;--violet:#8f6bd8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font:400 16px/1.65 "Sora",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  img,video{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1280px,100% - 48px);margin-inline:auto}
+  .tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mint)}
+  .tag::before{content:"";width:22px;height:1px;background:var(--mint)}
+  h2{font-weight:600;font-size:clamp(32px,4.2vw,56px);line-height:1.05;letter-spacing:-.03em;margin-top:16px}
+  h2 .dim{color:var(--muted);font-weight:300}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .25s,box-shadow .25s,background .25s}
+  .btn.primary{background:var(--mint);color:#0a0d0d;box-shadow:0 10px 40px rgba(151,206,197,.25)}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 16px 50px rgba(151,206,197,.4)}
+  .btn.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .btn.glass:hover{background:rgba(255,255,255,.16)}
+
+  /* nav */
+  header{position:fixed;inset:16px 0 auto;z-index:30}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 12px 10px 18px;border-radius:999px;background:rgba(10,13,13,.55);border:1px solid var(--line);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);transition:background .3s}
+  header.scrolled .nav{background:rgba(10,13,13,.85)}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo img{width:40px;height:40px}
+  .logo img.word{width:auto;height:26px}
+  .nav ul{display:flex;list-style:none;gap:6px}
+  .nav ul a{padding:9px 16px;border-radius:999px;font-size:14px;color:#cfd8d6;transition:background .2s,color .2s}
+  .nav ul a:hover{background:rgba(255,255,255,.08);color:#fff}
+  .nav .btn{padding:11px 20px;font-size:14px}
+
+  /* hero */
+  .hero{position:relative;height:100svh;min-height:640px;overflow:hidden;display:flex;align-items:flex-end}
+  .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,13,13,.35) 0%,rgba(10,13,13,.1) 40%,rgba(10,13,13,.92) 100%)}
+  .hero .wrap{position:relative;z-index:2;padding-bottom:72px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end}
+  .hero h1{font-weight:700;font-size:clamp(46px,7.4vw,112px);line-height:.95;letter-spacing:-.045em}
+  .hero h1 span{background:linear-gradient(90deg,var(--mint),#d7f1ec 60%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:#cfd8d6;font-size:18px;max-width:28em;margin-bottom:28px}
+  .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .scroll-hint{position:absolute;left:50%;bottom:22px;z-index:2;transform:translateX(-50%);width:26px;height:42px;border:1.5px solid rgba(255,255,255,.4);border-radius:14px}
+  .scroll-hint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:dot 1.8s infinite}
+  @keyframes dot{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+
+  /* numeri */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+  .stats div{padding:44px 28px;border-right:1px solid var(--line)}
+  .stats div:last-child{border-right:0}
+  .stats b{display:block;font-size:48px;font-weight:600;letter-spacing:-.04em;line-height:1;color:#fff}
+  .stats b small{font-size:22px;color:var(--mint)}
+  .stats span{color:var(--muted);font-size:14px}
+
+  section{padding:120px 0}
+
+  /* bento servizi */
+  .bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:14px;margin-top:56px}
+  .tile{position:relative;border-radius:22px;overflow:hidden;background:var(--card);isolation:isolate}
+  .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+  .tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,rgba(5,8,8,.88))}
+  .tile:hover img{transform:scale(1.07)}
+  .tile .in{position:absolute;inset:auto 22px 20px;display:flex;justify-content:space-between;align-items:end;gap:12px}
+  .tile h3{font-size:21px;font-weight:600;letter-spacing:-.01em;line-height:1.15}
+  .tile p{font-size:13px;color:#c2ccca;margin-top:4px}
+  .tile .arr{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);transition:background .25s,transform .25s}
+  .tile:hover .arr{background:var(--mint);color:#0a0d0d;transform:rotate(-45deg)}
+  .t-big{grid-column:span 2;grid-row:span 2}
+  .t-wide{grid-column:span 2}
+  .t-big h3{font-size:32px}
+
+  /* flotta: scorrimento orizzontale */
+  .fleet-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+  .arrows{display:flex;gap:10px}
+  .arrows button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:#fff;font-size:20px;cursor:pointer;transition:background .2s}
+  .arrows button:hover{background:var(--mint);color:#0a0d0d}
+  .rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:48px 24px 12px max(24px,calc((100vw - 1280px)/2));scroll-padding-left:max(24px,calc((100vw - 1280px)/2));scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .bus{flex:0 0 min(400px,82vw);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:border-color .3s,transform .3s}
+  .bus:hover{border-color:rgba(151,206,197,.5);transform:translateY(-4px)}
+  .bus .ph{aspect-ratio:16/10;background:#fff}
+  .bus .ph img{width:100%;height:100%;object-fit:cover}
+  .bus .bd{padding:22px 24px 24px}
+  .bus h3{font-size:19px;font-weight:600}
+  .bus .row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .chip{font-size:12px;padding:6px 12px;border-radius:999px;background:rgba(151,206,197,.1);color:var(--mint);border:1px solid rgba(151,206,197,.2)}
+
+  /* sicurezza */
+  .safety{background:var(--bg-2);border-block:1px solid var(--line)}
+  .safety .grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+  .safety .ph{border-radius:28px;overflow:hidden;aspect-ratio:4/5}
+  .safety .ph img{width:100%;height:100%;object-fit:cover}
+  .feat{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+  .feat div{padding:22px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+  .feat b{display:block;font-size:16px;margin-bottom:6px}
+  .feat span{font-size:14px;color:var(--muted)}
+  .partners{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-top:40px;opacity:.85}
+  .partners img{height:40px;width:auto;filter:grayscale(1) brightness(1.6) contrast(.9)}
+
+  /* cta */
+  .cta{position:relative;border-radius:32px;overflow:hidden;padding:88px 64px;isolation:isolate}
+  .cta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  .cta::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,13,13,.94) 30%,rgba(10,13,13,.35))}
+  .cta h2{max-width:14em}
+  .cta p{color:#cfd8d6;margin:18px 0 32px;max-width:32em}
+  .cta .ctas{display:flex;gap:12px;flex-wrap:wrap}
+
+  footer{padding:56px 0 40px;color:var(--muted);font-size:14px}
+  footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+  footer h4{color:#fff;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+  footer a:hover{color:var(--mint)}
+  footer li{list-style:none;margin-bottom:8px}
+  .copy{border-top:1px solid var(--line);margin-top:40px;padding-top:24px;grid-column:1/-1}
+
+  .rv{opacity:0;transform:translateY(30px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.scroll-hint::after{animation:none}}
+
+  @media (max-width:1000px){
+    .nav ul{display:none}
+    .hero .wrap{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .stats div:nth-child(2){border-right:0}
+    .bento{grid-template-columns:1fr 1fr;grid-auto-rows:200px}
+    .safety .grid{grid-template-columns:1fr}
+    .cta{padding:56px 28px}
+    footer .wrap{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:600px){
+    .bento{grid-template-columns:1fr}
+    .t-big,.t-wide{grid-column:auto;grid-row:auto}
+    .feat{grid-template-columns:1fr}
+    .stats b{font-size:36px}
+    .logo img.word{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><img src="../../images/logo-short.png" alt="Viaggi Granturismo"><img class="word" src="../../images/logo-yellow.png" alt=""></a>
+    <ul>
+      <li><a href="#servizi">Servizi</a></li>
+      <li><a href="#flotta">Flotta</a></li>
+      <li><a href="#sicurezza">Sicurezza</a></li>
+      <li><a href="../../eventi.html">Eventi</a></li>
+      <li><a href="../../azienda.html">Azienda</a></li>
+    </ul>
+    <a class="btn primary" href="#preventivo">Preventivo</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <video autoplay muted loop playsinline poster="../../images/azienda_1.jpg"><source src="../../video/video.mp4" type="video/mp4"></video>
+    <div class="wrap">
+      <h1 class="rv">Viaggia in<br><span>prima classe.</span></h1>
+      <div class="rv">
+        <p>Da oltre 50 anni portiamo gruppi, aziende e scuole in tutta Europa a bordo di pullman Granturismo di ultima generazione.</p>
+        <div class="ctas"><a class="btn primary" href="#preventivo">Richiedi un preventivo →</a><a class="btn glass" href="#flotta">Esplora la flotta</a></div>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"></div>
+  </div>
+
+  <div class="wrap stats">
+    <div class="rv"><b>50<small>+</small></b><span>anni di esperienza</span></div>
+    <div class="rv"><b>28</b><span>mezzi in flotta</span></div>
+    <div class="rv"><b>83</b><span>posti sul bus più grande</span></div>
+    <div class="rv"><b>24<small>/7</small></b><span>assistenza in viaggio</span></div>
+  </div>
+
+  <section id="servizi">
+    <div class="wrap">
+      <div class="rv"><span class="tag">Servizi</span><h2>Ogni viaggio, <span class="dim">su misura.</span></h2></div>
+      <div class="bento">
+        <a class="tile t-big rv" href="../../viaggi-di-gruppo.html"><img loading="lazy" src="../../images/viaggi-gruppo_1.jpg" alt=""><div class="in"><div><h3>Viaggi di gruppo</h3><p>Tour in Italia e in Europa, dal weekend alla vacanza</p></div><span class="arr">→</span></div></a>
+        <a class="tile rv" href="../../gite-scolastiche.html"><img loading="lazy" src="../../images/gite-scolastiche_1.jpg" alt=""><div class="in"><div><h3>Gite scolastiche</h3></div><span class="arr">→</span></div></a>
+        <a class="tile rv" href="../../eventi-aziendali.html"><img loading="lazy" src="../../images/eventi-aziendali_1.jpg" alt=""><div class="in"><div><h3>Eventi aziendali</h3></div><span class="arr">→</span></div></a>
+        <a class="tile t-wide rv" href="../../servizio-navetta.html"><img loading="lazy" src="../../images/servizio.jpg" alt=""><div class="in"><div><h3>Servizio transfer</h3><p>Porti, aeroporti, hotel e location</p></div><span class="arr">→</span></div></a>
+        <a class="tile rv" href="../../eventi-e-fiere.html"><img loading="lazy" src="../../images/eventi-e-fiere_1.jpg" alt=""><div class="in"><div><h3>Eventi e fiere</h3></div><span class="arr">→</span></div></a>
+        <a class="tile rv" href="../../tour-operator.html"><img loading="lazy" src="../../images/tour-operator_1.jpg" alt=""><div class="in"><div><h3>Tour operator</h3></div><span class="arr">→</span></div></a>
+        <a class="tile rv" href="../../turismo-religioso.html"><img loading="lazy" src="../../images/turismo-religioso_1.jpg" alt=""><div class="in"><div><h3>Turismo religioso</h3></div><span class="arr">→</span></div></a>
+        <a class="tile rv" href="../../cerimonie.html"><img loading="lazy" src="../../images/cerimonie_1.jpg" alt=""><div class="in"><div><h3>Cerimonie</h3></div><span class="arr">→</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="flotta" style="padding-top:40px">
+    <div class="wrap fleet-head">
+      <div class="rv"><span class="tag">Flotta</span><h2>28 mezzi. <span class="dim">Da 7 a 83 posti.</span></h2></div>
+      <div class="arrows"><button type="button" aria-label="Precedente" data-dir="-1">←</button><button type="button" aria-label="Successivo" data-dir="1">→</button></div>
+    </div>
+    <div class="rail" id="rail">
+      <a class="bus" href="../../flotta.html"><div class="ph"><img loading="lazy" src="../../images/flotta/new-tourismo-2025/newtourismo2025.jpg" alt=""></div><div class="bd"><h3>Mercedes New Tourismo 2025</h3><div class="row"><span class="chip">54 posti</span><span class="chip">6 mezzi</span><span class="chip">Accesso disabili</span></div></div></a>
+      <a class="bus" href="../../flotta.html"><div class="ph"><img loading="lazy" src="../../images/flotta/setra-83-pax/setra-83-pax.jpg" alt=""></div><div class="bd"><h3>Setra 531 DT · doppio piano</h3><div class="row"><span class="chip">83 posti</span><span class="chip">2 mezzi</span><span class="chip">WC</span></div></div></a>
+      <a class="bus" href="../../flotta.html"><div class="ph"><img loading="lazy" src="../../images/flotta/setra-516/setra516.jpg" alt=""></div><div class="bd"><h3>Setra 516 HD</h3><div class="row"><span class="chip">56 posti</span><span class="chip">4 mezzi</span><span class="chip">Wi-Fi</span></div></div></a>
+      <a class="bus" href="../../flotta.html"><div class="ph"><img loading="lazy" src="../../images/flotta/setra-52-pax/setra-52-pax.jpg" alt=""></div><div class="bd"><h3>Setra S 515 HD</h3><div class="row"><span class="chip">52–54 posti</span><span class="chip">8 mezzi</span><span class="chip">WC</span></div></div></a>
+      <a class="bus" href="../../flotta.html"><div class="ph"><img loading="lazy" src="../../images/flotta/setra_511/setra_511.jpg" alt=""></div><div class="bd"><h3>Setra 511 HD</h3><div class="row"><span class="chip">37 posti</span><span class="chip">1 mezzo</span></div></div></a>
+      <a class="bus" href="../../flotta.html"><div class="ph"><img loading="lazy" src="../../images/flotta/daily/daily.jpg" alt=""></div><div class="bd"><h3>Iveco Daily 70C21</h3><div class="row"><span class="chip">30 posti</span><span class="chip">1 mezzo</span></div></div></a>
+      <a class="bus" href="../../flotta.html"><div class="ph"><img loading="lazy" src="../../images/flotta/mercedes-luxury-van/mercedes-luxury-van.jpg" alt=""></div><div class="bd"><h3>Mercedes Classe V Luxury Van</h3><div class="row"><span class="chip">7 posti</span><span class="chip">VIP</span></div></div></a>
+    </div>
+  </section>
+
+  <section class="safety" id="sicurezza">
+    <div class="wrap grid">
+      <div class="ph rv"><img loading="lazy" src="../../images/gite-scolastiche_2.jpg" alt="Interno di un pullman Viaggi Granturismo"></div>
+      <div class="rv">
+        <span class="tag">Sicurezza</span>
+        <h2>Autisti esperti, <span class="dim">mezzi sempre controllati.</span></h2>
+        <div class="feat">
+          <div><b>Officina interna</b><span>Banco prova per freni, sterzo e fumi di scarico.</span></div>
+          <div><b>Manutenzione oltre la legge</b><span>Controlli programmati più frequenti degli obblighi.</span></div>
+          <div><b>Guida assistita</b><span>Radar per la frenata d'emergenza e controllo della velocità.</span></div>
+          <div><b>Igiene a ogni partenza</b><span>Sanificazione interna con apparecchiature dedicate.</span></div>
+        </div>
+        <div class="partners"><img src="../../images/anav-logo.png" alt="ANAV"><img src="../../images/assolombarda-logo.png" alt="Assolombarda"><img src="../../images/sicurezza-10-e-lode-logo.png" alt="Sicurezza 10 e lode"><img src="../../images/vaicolbus-logo.png" alt="Vai col bus"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="preventivo">
+    <div class="wrap">
+      <div class="cta rv">
+        <img loading="lazy" src="../../images/tour-operator_2.jpg" alt="">
+        <span class="tag">Preventivo gratuito</span>
+        <h2>Dove vuoi andare? <span class="dim">Al resto pensiamo noi.</span></h2>
+        <p>Raccontaci date, partenza, destinazione e numero di persone: ti proponiamo il mezzo giusto e un preventivo su misura.</p>
+        <div class="ctas"><a class="btn primary" href="mailto:info@viaggigranturismo.it?subject=Richiesta%20preventivo">info@viaggigranturismo.it</a><a class="btn glass" href="tel:+39029841718">+39 02 9841718</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><img src="../../images/logo-yellow.png" alt="Viaggi Granturismo" style="height:44px;width:auto;margin-bottom:16px"><p>Gruppo F.lli Cella – Viaggi Granturismo<br>Via Montenero, 20 · 20098 San Giuliano Milanese (MI)</p></div>
+    <div><h4>Servizi</h4><ul><li><a href="../../viaggi-di-gruppo.html">Viaggi di gruppo</a></li><li><a href="../../gite-scolastiche.html">Gite scolastiche</a></li><li><a href="../../eventi-aziendali.html">Eventi aziendali</a></li><li><a href="../../servizio-navetta.html">Transfer</a></li></ul></div>
+    <div><h4>Azienda</h4><ul><li><a href="../../azienda.html">Chi siamo</a></li><li><a href="../../flotta.html">Flotta</a></li><li><a href="../../eventi.html">Eventi</a></li><li><a href="../../lavora-con-noi.html">Lavora con noi</a></li></ul></div>
+    <div><h4>Contatti</h4><ul><li><a href="tel:+39029841718">+39 02 9841718</a></li><li><a href="mailto:info@viaggigranturismo.it">info@viaggigranturismo.it</a></li><li><a href="https://www.instagram.com/viaggigranturismo/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/www.viaggigranturismo.it" target="_blank" rel="noopener">Facebook</a></li></ul></div>
+    <div class="copy">P.IVA 06756610157</div>
+  </div>
+</footer>
+
+<script>
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  const hd=document.getElementById('hd');
+  addEventListener('scroll',()=>hd.classList.toggle('scrolled',scrollY>60),{passive:true});
+  const rail=document.getElementById('rail');
+  document.querySelectorAll('.arrows button').forEach(b=>b.addEventListener('click',()=>rail.scrollBy({left:+b.dataset.dir*420,behavior:'smooth'})));
+</script>
+</body>
+</html>

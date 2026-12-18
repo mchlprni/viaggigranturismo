@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta A · Editoriale | Viaggi Granturismo</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon/favicon-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f5f1ea; --paper-2:#ece6db; --ink:#15201e; --muted:#5d6764; --line:#d8d0c2;
+    --teal:#23796c; --teal-soft:#cfe6e0;
+    --serif:"Fraunces", Georgia, serif; --sans:"Inter", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+  .eyebrow{font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:20;background:rgba(245,241,234,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand img{width:44px;height:44px}
+  .brand b{font:500 20px/1 var(--serif);letter-spacing:-.01em}
+  .brand span{display:block;font:500 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  nav ul{display:flex;gap:30px;list-style:none}
+  nav a{text-decoration:none;font-size:15px;color:var(--muted);transition:color .2s}
+  nav a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font:500 15px/1 var(--sans);transition:background .2s,transform .2s}
+  .btn:hover{background:var(--teal);transform:translateY(-1px)}
+  .short{display:none}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:var(--paper)}
+
+  /* hero */
+  .hero{padding:72px 0 40px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:end}
+  h1{font:300 clamp(44px,6.4vw,92px)/1.02 var(--serif);letter-spacing:-.025em;margin:22px 0 28px}
+  h1 em{font-style:italic;color:var(--teal)}
+  .lead{font-size:19px;color:var(--muted);max-width:30em}
+  .hero-cta{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+  .hero-fig{position:relative}
+  .hero-fig img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+  .hero-fig figcaption{position:absolute;left:-28px;bottom:36px;background:var(--paper);padding:18px 22px;border:1px solid var(--line);max-width:260px;font-size:14px;color:var(--muted)}
+  .hero-fig figcaption b{display:block;font:500 34px/1 var(--serif);color:var(--ink);margin-bottom:6px}
+
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:72px}
+  .facts div{padding:28px 24px;border-left:1px solid var(--line)}
+  .facts div:first-child{border-left:0;padding-left:0}
+  .facts b{display:block;font:300 44px/1 var(--serif);letter-spacing:-.02em}
+  .facts span{font-size:14px;color:var(--muted)}
+
+  /* sezioni */
+  section{padding:120px 0}
+  .sec-head{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:64px}
+  h2{font:300 clamp(36px,4.4vw,60px)/1.05 var(--serif);letter-spacing:-.02em}
+  h2 em{font-style:italic;color:var(--teal)}
+  .sec-head p{color:var(--muted);max-width:32em}
+
+  /* servizi: elenco numerato con immagine */
+  .services{border-top:1px solid var(--ink)}
+  .svc{display:grid;grid-template-columns:70px 1fr 1.1fr 160px;gap:28px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:background .3s,padding .3s}
+  .svc:hover{background:var(--paper-2);padding-inline:18px}
+  .svc .n{font:400 14px/1 var(--sans);color:var(--muted)}
+  .svc h3{font:400 30px/1.1 var(--serif);letter-spacing:-.01em}
+  .svc p{color:var(--muted);font-size:15px}
+  .svc img{width:160px;height:100px;object-fit:cover;border-radius:3px;filter:grayscale(.35);transition:filter .3s}
+  .svc:hover img{filter:none}
+
+  /* storia */
+  .story{background:var(--ink);color:var(--paper)}
+  .story .grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .story img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px}
+  .story h2 em{color:#8fd0c3}
+  .story p{color:#c8c2b6;margin-top:22px}
+  blockquote{font:300 italic 28px/1.35 var(--serif);border-left:2px solid #8fd0c3;padding-left:24px;margin:36px 0 0;color:var(--paper)}
+
+  /* flotta */
+  .fleet{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px}
+  .bus{text-decoration:none}
+  .bus .ph{background:#fff;border-radius:4px;overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center}
+  .bus .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .bus:hover .ph img{transform:scale(1.04)}
+  .bus .meta{display:flex;justify-content:space-between;align-items:baseline;padding-top:16px;border-bottom:1px solid var(--line);padding-bottom:14px}
+  .bus h3{font:400 22px/1.2 var(--serif)}
+  .bus .seats{font:500 13px/1 var(--sans);color:var(--teal);white-space:nowrap}
+  .comfort{display:flex;flex-wrap:wrap;gap:10px;margin-top:56px}
+  .comfort span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--muted)}
+
+  /* contatti */
+  .contact{background:var(--teal-soft)}
+  .contact .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:80px}
+  .contact dl{display:grid;grid-template-columns:120px 1fr;gap:18px 20px;font-size:16px;margin-top:12px}
+  .contact dt{color:var(--muted);font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding-top:3px}
+  .contact dd a{text-decoration:none;border-bottom:1px solid currentColor}
+  footer{padding:40px 0;font-size:14px;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+  .certs{display:flex;gap:18px;align-items:center}
+  .certs img{height:46px;width:auto;mix-blend-mode:multiply}
+
+  /* animazioni leggere */
+  .rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+  @media (max-width:980px){
+    nav{display:none}
+    .hero-grid,.sec-head,.story .grid,.contact .grid{grid-template-columns:1fr;gap:40px}
+    .hero-fig figcaption{left:16px}
+    .facts{grid-template-columns:1fr 1fr}
+    .facts div:nth-child(3){border-left:0;padding-left:0}
+    .svc{grid-template-columns:40px 1fr;gap:6px 16px}
+    .svc p{grid-column:2}
+    .svc img{display:none}
+    .fleet{grid-template-columns:1fr 1fr}
+    section{padding:80px 0}
+  }
+  @media (max-width:600px){.fleet{grid-template-columns:1fr}.facts b{font-size:34px}.brand span{display:none}.brand b{font-size:17px;white-space:nowrap}.brand img{width:38px;height:38px}.nav .btn{padding:10px 16px;font-size:13px;white-space:nowrap}.long{display:none}.short{display:inline}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><img src="../../images/logo-short.png" alt=""><div><b>Viaggi Granturismo</b><span>Gruppo F.lli Cella · dagli anni ’70</span></div></a>
+    <nav><ul>
+      <li><a href="#servizi">Servizi</a></li>
+      <li><a href="#azienda">L'azienda</a></li>
+      <li><a href="#flotta">Flotta</a></li>
+      <li><a href="../../eventi.html">Eventi</a></li>
+      <li><a href="#contatti">Contatti</a></li>
+    </ul></nav>
+    <a class="btn" href="#contatti"><span class="long">Chiedi un preventivo</span><span class="short">Preventivo</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div class="rv">
+        <p class="eyebrow">Noleggio autobus con conducente · Milano</p>
+        <h1>Da oltre cinquant'anni, il viaggio è <em>il nostro mestiere.</em></h1>
+        <p class="lead">Pullman Granturismo di ultima generazione da 7 a 83 posti, autisti esperti e un'organizzazione che segue ogni dettaglio: dal transfer in città ai lunghi viaggi in Europa.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#contatti">Organizza il tuo viaggio →</a>
+          <a class="btn ghost" href="#flotta">Scopri la flotta</a>
+        </div>
+      </div>
+      <figure class="hero-fig rv">
+        <img src="../../images/servizio-navetta_1.jpg" alt="Pullman Viaggi Granturismo in fila al porto accanto a una nave da crociera">
+        <figcaption><b>50+</b>anni al servizio del trasporto turistico, in Italia e in Europa</figcaption>
+      </figure>
+    </div>
+    <div class="facts rv">
+      <div><b>7–83</b><span>posti a sedere per mezzo</span></div>
+      <div><b>28</b><span>mezzi in flotta</span></div>
+      <div><b>8</b><span>tipi di servizio</span></div>
+      <div><b>24h</b><span>assistenza durante il viaggio</span></div>
+    </div>
+  </div>
+
+  <section id="servizi">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2>Un pullman per ogni <em>occasione</em></h2>
+        <p>Istituzioni, aziende, scuole, hotel e privati: progettiamo con te il percorso e scegliamo il mezzo più adatto al gruppo e alla destinazione.</p>
+      </div>
+      <div class="services">
+        <a class="svc rv" href="../../viaggi-di-gruppo.html"><span class="n">01</span><h3>Viaggi di gruppo</h3><p>Weekend, tour e vacanze in Italia e all'estero, con tutto il comfort di bordo.</p><img loading="lazy" src="../../images/viaggi-di-gruppo.jpg" alt=""></a>
+        <a class="svc rv" href="../../gite-scolastiche.html"><span class="n">02</span><h3>Gite scolastiche</h3><p>Uscite in giornata e viaggi d'istruzione di più giorni, in piena sicurezza.</p><img loading="lazy" src="../../images/gite-scolastiche.jpg" alt=""></a>
+        <a class="svc rv" href="../../eventi-aziendali.html"><span class="n">03</span><h3>Eventi aziendali</h3><p>Convention, incentive e congressi: puntualità e immagine curata.</p><img loading="lazy" src="../../images/eventi-aziendali.jpg" alt=""></a>
+        <a class="svc rv" href="../../eventi-e-fiere.html"><span class="n">04</span><h3>Eventi e fiere</h3><p>Mostre, manifestazioni, concerti ed eventi sportivi.</p><img loading="lazy" src="../../images/eventi-e-fiere.jpg" alt=""></a>
+        <a class="svc rv" href="../../servizio-navetta.html"><span class="n">05</span><h3>Servizio transfer</h3><p>Navette per aeroporti, porti, hotel e location.</p><img loading="lazy" src="../../images/servizio-navetta.jpg" alt=""></a>
+        <a class="svc rv" href="../../tour-operator.html"><span class="n">06</span><h3>Tour operator</h3><p>Partner affidabile di agenzie e operatori, nazionali e internazionali.</p><img loading="lazy" src="../../images/tour-operator.jpg" alt=""></a>
+        <a class="svc rv" href="../../turismo-religioso.html"><span class="n">07</span><h3>Turismo religioso</h3><p>Pellegrinaggi verso i santuari d'Italia e d'Europa.</p><img loading="lazy" src="../../images/turismo-religioso.jpg" alt=""></a>
+        <a class="svc rv" href="../../cerimonie.html"><span class="n">08</span><h3>Cerimonie</h3><p>Matrimoni, battesimi, comunioni e feste: gli ospiti non pensano al tragitto.</p><img loading="lazy" src="../../images/cerimonie.jpg" alt=""></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="azienda">
+    <div class="wrap grid">
+      <img class="rv" loading="lazy" src="../../images/azienda_1.jpg" alt="Pullman Viaggi Granturismo in colonna su un ponte">
+      <div class="rv">
+        <p class="eyebrow" style="color:#8fd0c3">L'azienda</p>
+        <h2 style="margin-top:18px">Una storia di famiglia, <em>dagli anni '70</em></h2>
+        <p>Con sede a San Giuliano Milanese, Viaggi Granturismo fa parte del Gruppo Cella. Una flotta composta solo dalle marche più prestigiose, un'officina interna con banco prova freni, fumi e sterzo, e personale di guida altamente specializzato.</p>
+        <p>Siamo partner delle principali agenzie del turismo e del business, con autobus accessibili a tutti e dotati di pedana per persone con disabilità.</p>
+        <blockquote>«Il nostro obiettivo è il 100% di soddisfazione del cliente, il 100% delle volte.»</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="flotta">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2>La <em>flotta</em></h2>
+        <p>Setra e Mercedes di ultima generazione, controllati da una manutenzione programmata oltre gli standard di legge e sanificati a ogni partenza.</p>
+      </div>
+      <div class="fleet">
+        <a class="bus rv" href="../../flotta.html"><div class="ph"><img loading="lazy" src="../../images/flotta/new-tourismo-2025/newtourismo2025.jpg" alt=""></div><div class="meta"><h3>Mercedes New Tourismo 2025</h3><span class="seats">54 posti</span></div></a>
+        <a class="bus rv" href="../../flotta.html"><div class="ph"><img loading="lazy" src="../../images/flotta/setra-83-pax/setra-83-pax.jpg" alt=""></div><div class="meta"><h3>Setra 531 DT</h3><span class="seats">83 posti</span></div></a>
+        <a class="bus rv" href="../../flotta.html"><div class="ph"><img loading="lazy" src="../../images/flotta/setra-516/setra516.jpg" alt=""></div><div class="meta"><h3>Setra 516 HD</h3><span class="seats">56 posti</span></div></a>
+        <a class="bus rv" href="../../flotta.html"><div class="ph"><img loading="lazy" src="../../images/flotta/setra-52-pax/setra-52-pax.jpg" alt=""></div><div class="meta"><h3>Setra S 515 HD</h3><span class="seats">52–54 posti</span></div></a>
+        <a class="bus rv" href="../../flotta.html"><div class="ph"><img loading="lazy" src="../../images/flotta/setra_511/setra_511.jpg" alt=""></div><div class="meta"><h3>Setra 511 HD</h3><span class="seats">37 posti</span></div></a>
+        <a class="bus rv" href="../../flotta.html"><div class="ph"><img loading="lazy" src="../../images/flotta/mercedes-luxury-van/mercedes-luxury-van.jpg" alt=""></div><div class="meta"><h3>Mercedes Classe V Luxury</h3><span class="seats">7 posti</span></div></a>
+      </div>
+      <div class="comfort rv">
+        <span>Wi-Fi a bordo</span><span>USB e 220V a ogni posto</span><span>Toilette con acqua corrente</span><span>Climatizzazione elettronica</span><span>Frigobar e bevande calde</span><span>Frenata d'emergenza con radar</span><span>Rampe per disabili</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contatti">
+    <div class="wrap grid">
+      <div class="rv">
+        <p class="eyebrow">Contatti</p>
+        <h2 style="margin:18px 0 22px">Raccontaci il tuo <em>prossimo viaggio.</em></h2>
+        <p style="color:var(--muted);max-width:30em">Ti rispondiamo con un preventivo su misura: data, partenza, destinazione e numero di persone ci bastano per cominciare.</p>
+        <div class="hero-cta"><a class="btn" href="mailto:info@viaggigranturismo.it?subject=Richiesta%20preventivo">Scrivici una email →</a><a class="btn ghost" href="tel:+39029841718">+39 02 9841718</a></div>
+      </div>
+      <dl class="rv">
+        <dt>Telefono</dt><dd><a href="tel:+39029841718">+39 02 9841718</a><br><a href="tel:+390221597753">+39 02 21597753</a></dd>
+        <dt>Email</dt><dd><a href="mailto:info@viaggigranturismo.it">info@viaggigranturismo.it</a><br><a href="mailto:booking@saccoach.it">booking@saccoach.it</a></dd>
+        <dt>Sede</dt><dd>Via Montenero, 20<br>20098 San Giuliano Milanese (MI)</dd>
+        <dt>Lavoro</dt><dd><a href="../../lavora-con-noi.html">Lavora con noi</a></dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Gruppo F.lli Cella – Viaggi Granturismo · P.IVA 06756610157</span>
+    <div class="certs"><img src="../../images/logo-cert.png" alt="Certificazione"><img src="../../images/jas-anz.jpg" alt="JAS-ANZ"></div>
+  </div>
+</footer>
+
+<script>
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

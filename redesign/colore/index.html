@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta C · Colore | Viaggi Granturismo</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon/favicon-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--teal:#1d9a87;--teal-d:#137062;--teal-l:#e3f4f0;--violet:#6c3fb5;--violet-l:#efe8fb;--yellow:#f6c31b;--ink:#17222a;--muted:#5f6b73;--bg:#fbfaf7;--line:#e7e4dd;--r:20px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font:400 16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+  h1,h2,h3{letter-spacing:-.025em;line-height:1.1}
+  h2{font-size:clamp(30px,3.8vw,48px);font-weight:800}
+  .hl{position:relative;white-space:nowrap}
+  .hl::after{content:"";position:absolute;left:-4px;right:-4px;bottom:.06em;height:.32em;background:var(--yellow);z-index:-1;border-radius:4px}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:var(--violet-l);color:var(--violet);font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 24px;border-radius:14px;font-weight:700;font-size:15px;border:0;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s;font-family:inherit}
+  .btn.teal{background:var(--teal);color:#fff;box-shadow:0 8px 22px rgba(29,154,135,.3)}
+  .btn.teal:hover{background:var(--teal-d);transform:translateY(-2px)}
+  .btn.line{background:#fff;border:1.5px solid var(--line)}
+  .btn.line:hover{border-color:var(--ink)}
+
+  /* topbar + nav */
+  .top{background:var(--ink);color:#d9e2e0;font-size:13px}
+  .top .wrap{display:flex;justify-content:space-between;gap:16px;padding:9px 0;flex-wrap:wrap}
+  .top a{color:#fff;font-weight:600}
+  header{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:78px;gap:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+  .logo img{width:46px;height:46px}
+  .logo small{display:block;font-weight:600;font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  .nav ul{display:flex;gap:28px;list-style:none;font-weight:600;font-size:15px}
+  .nav ul a{color:var(--muted)}
+  .nav ul a:hover{color:var(--teal)}
+
+  /* hero con form */
+  .hero{padding:56px 0 80px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;width:640px;height:640px;right:-180px;top:-220px;background:radial-gradient(circle,var(--teal-l),transparent 65%);z-index:-1}
+  .hero::after{content:"";position:absolute;width:520px;height:520px;left:-200px;bottom:-260px;background:radial-gradient(circle,var(--violet-l),transparent 65%);z-index:-1}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  h1{font-size:clamp(40px,5.6vw,72px);font-weight:800;margin:20px 0 22px}
+  .hero p.lead{font-size:19px;color:var(--muted);max-width:30em}
+  .checks{display:flex;flex-wrap:wrap;gap:10px 22px;margin:28px 0 0;list-style:none;font-weight:600;font-size:15px}
+  .checks li::before{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px}
+  .hero-photo{position:relative;margin-top:36px;border-radius:var(--r);overflow:hidden;aspect-ratio:16/8}
+  .hero-photo img{width:100%;height:100%;object-fit:cover}
+
+  .quote{background:#fff;border-radius:28px;padding:32px;box-shadow:0 30px 70px rgba(23,34,42,.12);border:1px solid var(--line);position:relative}
+  .quote::before{content:"";position:absolute;inset:-10px -10px auto auto;width:90px;height:90px;background:var(--yellow);border-radius:24px;z-index:-1;transform:rotate(12deg)}
+  .quote h2{font-size:26px;margin-bottom:6px}
+  .quote > p{color:var(--muted);font-size:14px;margin-bottom:22px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  .field label{font-size:13px;font-weight:700}
+  .field input,.field select{font:500 15px "Plus Jakarta Sans",sans-serif;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(29,154,135,.15)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .quote .btn{width:100%;margin-top:6px}
+  .quote .note{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+
+  section{padding:100px 0}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+  .head p{color:var(--muted);max-width:30em}
+
+  /* servizi */
+  .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .svc{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .25s,box-shadow .25s}
+  .svc:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(23,34,42,.1)}
+  .svc img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .svc div{padding:18px 20px 20px}
+  .svc h3{font-size:18px;font-weight:700}
+  .svc p{font-size:14px;color:var(--muted);margin-top:4px}
+  .svc span{display:inline-block;margin-top:12px;color:var(--teal);font-weight:700;font-size:14px}
+
+  /* come funziona */
+  .how{background:var(--ink);color:#fff;border-radius:36px;padding:72px 56px;margin-inline:20px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px}
+  .step{border-top:2px solid rgba(255,255,255,.15);padding-top:24px}
+  .step b{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--yellow);color:var(--ink);font-size:18px;font-weight:800;margin-bottom:18px}
+  .step:nth-child(2) b{background:var(--teal);color:#fff}
+  .step:nth-child(3) b{background:var(--violet);color:#fff}
+  .step h3{font-size:21px;margin-bottom:8px}
+  .step p{color:#b9c4c9}
+
+  /* flotta con filtro */
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .filters button{font:700 14px "Plus Jakarta Sans",sans-serif;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--ink);transition:all .2s}
+  .filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .fleet{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .bus{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:opacity .3s,transform .3s}
+  .bus[hidden]{display:none}
+  .bus .ph{aspect-ratio:16/10;position:relative}
+  .bus .ph img{width:100%;height:100%;object-fit:cover}
+  .bus .seats{position:absolute;top:14px;left:14px;background:var(--yellow);font-weight:800;font-size:14px;padding:6px 12px;border-radius:10px}
+  .bus .bd{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .bus h3{font-size:17px}
+  .bus small{color:var(--muted);font-size:13px}
+  .bus .go{flex:none;font-weight:700;font-size:14px;color:var(--teal)}
+  .empty{color:var(--muted);padding:20px 0}
+
+  /* faq */
+  .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+  details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:12px}
+  summary{font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:22px;line-height:1;color:var(--teal);transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--muted);margin-top:12px}
+  .logos{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin-top:30px}
+  .logos img{height:44px;width:auto}
+
+  footer{background:var(--teal);color:#fff;padding:64px 0 32px;margin-top:40px}
+  footer .wrap{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:32px}
+  footer h4{font-size:14px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;opacity:.8}
+  footer p,footer li{font-size:15px;line-height:1.8;list-style:none}
+  footer a{text-decoration:underline;text-underline-offset:3px}
+  footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.25);padding-top:20px;font-size:13px;opacity:.85}
+
+  @media (max-width:1000px){
+    .nav ul{display:none}
+    .hero-grid,.faq-grid{grid-template-columns:1fr}
+    .svc-grid{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr}
+    .fleet{grid-template-columns:1fr 1fr}
+    .how{padding:48px 28px;margin-inline:12px}
+    footer .wrap{grid-template-columns:1fr}
+  }
+  @media (max-width:600px){.svc-grid,.fleet,.two{grid-template-columns:1fr}.top .wrap span:last-child{display:none}.logo small{display:none}.logo{font-size:16px;white-space:nowrap}.logo img{width:38px;height:38px}.nav .btn{padding:11px 14px;font-size:13px;white-space:nowrap}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap"><span>Preventivi gratuiti · <a href="tel:+39029841718">+39 02 9841718</a></span><span>Via Montenero 20, San Giuliano Milanese (MI)</span></div></div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><img src="../../images/logo-short.png" alt=""><span>Viaggi Granturismo<small>Noleggio bus con autista</small></span></a>
+    <ul>
+      <li><a href="#servizi">Servizi</a></li>
+      <li><a href="#come">Come funziona</a></li>
+      <li><a href="#flotta">Flotta</a></li>
+      <li><a href="#faq">Domande</a></li>
+      <li><a href="../../contatti.html">Contatti</a></li>
+    </ul>
+    <a class="btn teal" href="#preventivo">Preventivo gratis</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill">🚌 Dagli anni ’70 nel trasporto turistico</span>
+        <h1>Il pullman giusto per il tuo <span class="hl">gruppo</span>, ovunque.</h1>
+        <p class="lead">Noleggio autobus con conducente da 7 a 83 posti per scuole, aziende, agenzie e privati. Tu scegli la meta, noi pensiamo al viaggio.</p>
+        <ul class="checks"><li>Autisti esperti</li><li>Wi-Fi e WC a bordo</li><li>Accesso disabili</li><li>Italia ed Europa</li></ul>
+        <div class="hero-photo"><img src="../../images/home_2.jpg" alt="Pullman Viaggi Granturismo davanti allo stadio di San Siro"></div>
+      </div>
+
+      <form class="quote" id="preventivo" novalidate>
+        <h2>Preventivo in 1 minuto</h2>
+        <p>Compila e ti rispondiamo con la proposta migliore per il tuo viaggio.</p>
+        <div class="field"><label for="q-tipo">Tipo di viaggio</label>
+          <select id="q-tipo"><option>Viaggio di gruppo</option><option>Gita scolastica</option><option>Evento aziendale</option><option>Evento o fiera</option><option>Transfer</option><option>Tour operator</option><option>Turismo religioso</option><option>Cerimonia</option></select></div>
+        <div class="two">
+          <div class="field"><label for="q-da">Partenza</label><input id="q-da" placeholder="Es. Milano" required></div>
+          <div class="field"><label for="q-a">Destinazione</label><input id="q-a" placeholder="Es. Roma" required></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="q-data">Data</label><input id="q-data" type="date" required></div>
+          <div class="field"><label for="q-pax">Persone</label><input id="q-pax" type="number" min="1" max="500" placeholder="Es. 45" required></div>
+        </div>
+        <div class="field"><label for="q-mail">La tua email</label><input id="q-mail" type="email" placeholder="nome@esempio.it" required></div>
+        <button class="btn teal" type="submit">Richiedi il preventivo →</button>
+        <p class="note">Si apre la tua email con la richiesta già pronta da inviare.</p>
+      </form>
+    </div>
+  </div>
+
+  <section id="servizi" style="padding-top:40px">
+    <div class="wrap">
+      <div class="head"><h2>Cosa possiamo fare <span class="hl">per te</span></h2><p>Otto servizi, un solo interlocutore: dal transfer di un'ora al tour europeo di due settimane.</p></div>
+      <div class="svc-grid">
+        <a class="svc" href="../../viaggi-di-gruppo.html"><img loading="lazy" src="../../images/viaggi-di-gruppo.jpg" alt=""><div><h3>Viaggi di gruppo</h3><p>Tour e vacanze in comfort.</p><span>Scopri →</span></div></a>
+        <a class="svc" href="../../gite-scolastiche.html"><img loading="lazy" src="../../images/gite-scolastiche.jpg" alt=""><div><h3>Gite scolastiche</h3><p>In giornata o di più giorni.</p><span>Scopri →</span></div></a>
+        <a class="svc" href="../../eventi-aziendali.html"><img loading="lazy" src="../../images/eventi-aziendali.jpg" alt=""><div><h3>Eventi aziendali</h3><p>Convention e incentive.</p><span>Scopri →</span></div></a>
+        <a class="svc" href="../../eventi-e-fiere.html"><img loading="lazy" src="../../images/eventi-e-fiere.jpg" alt=""><div><h3>Eventi e fiere</h3><p>Fiere, concerti, sport.</p><span>Scopri →</span></div></a>
+        <a class="svc" href="../../servizio-navetta.html"><img loading="lazy" src="../../images/servizio-navetta.jpg" alt=""><div><h3>Servizio transfer</h3><p>Aeroporti, porti, hotel.</p><span>Scopri →</span></div></a>
+        <a class="svc" href="../../tour-operator.html"><img loading="lazy" src="../../images/tour-operator.jpg" alt=""><div><h3>Tour operator</h3><p>Partner per agenzie.</p><span>Scopri →</span></div></a>
+        <a class="svc" href="../../turismo-religioso.html"><img loading="lazy" src="../../images/turismo-religioso.jpg" alt=""><div><h3>Turismo religioso</h3><p>Pellegrinaggi in sicurezza.</p><span>Scopri →</span></div></a>
+        <a class="svc" href="../../cerimonie.html"><img loading="lazy" src="../../images/cerimonie.jpg" alt=""><div><h3>Cerimonie</h3><p>Matrimoni e feste.</p><span>Scopri →</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="how" id="come">
+    <div class="wrap" style="width:100%">
+      <h2 style="color:#fff">Prenotare è semplice</h2>
+      <div class="steps">
+        <div class="step"><b>1</b><h3>Raccontaci il viaggio</h3><p>Date, partenza, destinazione e numero di persone: bastano due minuti.</p></div>
+        <div class="step"><b>2</b><h3>Ricevi la proposta</h3><p>Ti consigliamo il mezzo più adatto e ti inviamo un preventivo su misura.</p></div>
+        <div class="step"><b>3</b><h3>Parti tranquillo</h3><p>Autista esperto, bus controllato e assistenza per tutta la durata del viaggio.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="flotta">
+    <div class="wrap">
+      <div class="head"><h2>Trova il bus per il tuo <span class="hl">gruppo</span></h2>
+        <div class="filters" role="group" aria-label="Filtra per numero di persone">
+          <button type="button" data-max="999" data-min="0" aria-pressed="true">Tutti</button>
+          <button type="button" data-min="0" data-max="20" aria-pressed="false">Fino a 20</button>
+          <button type="button" data-min="21" data-max="40" aria-pressed="false">21–40</button>
+          <button type="button" data-min="41" data-max="60" aria-pressed="false">41–60</button>
+          <button type="button" data-min="61" data-max="999" aria-pressed="false">Oltre 60</button>
+        </div>
+      </div>
+      <div class="fleet" id="fleet">
+        <a class="bus" data-seats="7" href="../../flotta.html"><div class="ph"><img loading="lazy" src="../../images/flotta/mercedes-luxury-van/mercedes-luxury-van.jpg" alt=""><span class="seats">7 posti</span></div><div class="bd"><div><h3>Mercedes Classe V Luxury</h3><small>1 mezzo disponibile</small></div><span class="go">Dettagli →</span></div></a>
+        <a class="bus" data-seats="20" href="../../flotta.html"><div class="ph"><img loading="lazy" src="../../images/flotta/sprinter/sprinter.jpg" alt=""><span class="seats">20 posti</span></div><div class="bd"><div><h3>Mercedes Sprinter 519</h3><small>3 mezzi disponibili</small></div><span class="go">Dettagli →</span></div></a>
+        <a class="bus" data-seats="30" href="../../flotta.html"><div class="ph"><img loading="lazy" src="../../images/flotta/daily/daily.jpg" alt=""><span class="seats">30 posti</span></div><div class="bd"><div><h3>Iveco Daily 70C21</h3><small>1 mezzo disponibile</small></div><span class="go">Dettagli →</span></div></a>
+        <a class="bus" data-seats="37" href="../../flotta.html"><div class="ph"><img loading="lazy" src="../../images/flotta/setra_511/setra_511.jpg" alt=""><span class="seats">37 posti</span></div><div class="bd"><div><h3>Setra 511 HD</h3><small>1 mezzo disponibile</small></div><span class="go">Dettagli →</span></div></a>
+        <a class="bus" data-seats="54" href="../../flotta.html"><div class="ph"><img loading="lazy" src="../../images/flotta/setra-52-pax/setra-52-pax.jpg" alt=""><span class="seats">52–54 posti</span></div><div class="bd"><div><h3>Setra S 515 HD</h3><small>8 mezzi disponibili</small></div><span class="go">Dettagli →</span></div></a>
+        <a class="bus" data-seats="54" href="../../flotta.html"><div class="ph"><img loading="lazy" src="../../images/flotta/new-tourismo-2025/newtourismo2025.jpg" alt=""><span class="seats">54 posti</span></div><div class="bd"><div><h3>Mercedes New Tourismo 2025</h3><small>6 mezzi disponibili</small></div><span class="go">Dettagli →</span></div></a>
+        <a class="bus" data-seats="56" href="../../flotta.html"><div class="ph"><img loading="lazy" src="../../images/flotta/setra-516/setra516.jpg" alt=""><span class="seats">56 posti</span></div><div class="bd"><div><h3>Setra 516 HD</h3><small>4 mezzi disponibili</small></div><span class="go">Dettagli →</span></div></a>
+        <a class="bus" data-seats="58" href="../../flotta.html"><div class="ph"><img loading="lazy" src="../../images/flotta/tourismo-58/tourismo-58.jpg" alt=""><span class="seats">58 posti</span></div><div class="bd"><div><h3>Mercedes New Tourismo RHD</h3><small>2 mezzi disponibili</small></div><span class="go">Dettagli →</span></div></a>
+        <a class="bus" data-seats="83" href="../../flotta.html"><div class="ph"><img loading="lazy" src="../../images/flotta/setra-83-pax/setra-83-pax.jpg" alt=""><span class="seats">83 posti</span></div><div class="bd"><div><h3>Setra 531 DT doppio piano</h3><small>2 mezzi disponibili</small></div><span class="go">Dettagli →</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:20px">
+    <div class="wrap faq-grid">
+      <div>
+        <h2>Domande <span class="hl">frequenti</span></h2>
+        <p style="color:var(--muted);margin-top:16px">Non trovi la risposta? Chiamaci al <a href="tel:+39029841718" style="color:var(--teal);font-weight:700">+39 02 9841718</a>.</p>
+        <div class="logos"><img loading="lazy" src="../../images/anav-logo.png" alt="ANAV"><img loading="lazy" src="../../images/assolombarda-logo.png" alt="Assolombarda"><img loading="lazy" src="../../images/sicurezza-10-e-lode-logo.png" alt="Sicurezza 10 e lode"><img loading="lazy" src="../../images/logo-cert.png" alt="Certificazione"></div>
+      </div>
+      <div>
+        <details open><summary>Che dimensioni hanno i vostri pullman?</summary><p>Dal van di lusso da 7 posti al doppio piano da 83: in mezzo minibus da 20 e 30 posti e pullman Granturismo da 37 a 58 posti.</p></details>
+        <details><summary>I bus sono accessibili a persone con disabilità?</summary><p>Sì, diversi mezzi sono dotati di rampe o pedane per la salita e la discesa di sedie a rotelle e di spazi dedicati.</p></details>
+        <details><summary>Fate anche viaggi all'estero?</summary><p>Sì, viaggiamo sia in Italia sia sulle lunghe tratte europee e internazionali, con autisti esperti di percorsi lunghi.</p></details>
+        <details><summary>Cosa c'è a bordo?</summary><p>Climatizzazione elettronica, toilette con acqua corrente, Wi-Fi, prese USB e 220V a ogni posto, frigobar, macchina per bevande calde, TV e tavoli da gioco (secondo il mezzo).</p></details>
+        <details><summary>Come vengono controllati i mezzi?</summary><p>La nostra officina interna esegue una manutenzione programmata oltre gli obblighi di legge, con banco prova per freni, sterzo e fumi di scarico, e sanificazione interna a ogni partenza.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><h4>Viaggi Granturismo</h4><p>Gruppo F.lli Cella<br>Via Montenero, 20 · 20098 San Giuliano Milanese (MI)</p></div>
+    <div><h4>Contatti</h4><p><a href="tel:+39029841718">+39 02 9841718</a><br><a href="mailto:info@viaggigranturismo.it">info@viaggigranturismo.it</a></p></div>
+    <div><h4>Seguici</h4><ul><li><a href="https://www.instagram.com/viaggigranturismo/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/www.viaggigranturismo.it" target="_blank" rel="noopener">Facebook</a></li><li><a href="../../lavora-con-noi.html">Lavora con noi</a></li></ul></div>
+    <div class="copy">P.IVA 06756610157</div>
+  </div>
+</footer>
+
+<script>
+  // filtro flotta
+  const btns=document.querySelectorAll('.filters button');
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    btns.forEach(x=>x.setAttribute('aria-pressed',x===b));
+    const min=+b.dataset.min,max=+b.dataset.max;
+    document.querySelectorAll('#fleet .bus').forEach(c=>{const s=+c.dataset.seats;c.hidden=!(s>=min&&s<=max)});
+  }));
+  // preventivo -> email precompilata
+  document.getElementById('preventivo').addEventListener('submit',e=>{
+    e.preventDefault();
+    const f=e.target;
+    for(const el of f.querySelectorAll('[required]')){if(!el.value){el.focus();el.style.borderColor='#d0453a';return}el.style.borderColor=''}
+    const v=id=>document.getElementById(id).value;
+    const body=`Tipo di viaggio: ${v('q-tipo')}\nPartenza: ${v('q-da')}\nDestinazione: ${v('q-a')}\nData: ${v('q-data')}\nPersone: ${v('q-pax')}\nEmail: ${v('q-mail')}`;
+    location.href='mailto:info@viaggigranturismo.it?subject='+encodeURIComponent('Richiesta preventivo: '+v('q-da')+' → '+v('q-a'))+'&body='+encodeURIComponent(body);
+  });
+</script>
+</body>
+</html>
