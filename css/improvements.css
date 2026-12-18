@@ -1,0 +1,73 @@
+/* ==========================================================
+   Migliorie al sito Viaggi Granturismo (versione GitHub Pages)
+   Si aggiungono sopra agli stili originali senza cambiarne l'aspetto.
+   ========================================================== */
+
+html { scroll-behavior: smooth; }
+
+/* Link "salta al contenuto" per chi naviga da tastiera */
+.skip-link {
+  position: absolute; left: -9999px; top: 8px; z-index: 1000;
+  background: #97cec5; color: #141414; padding: 10px 16px;
+  font-weight: 700; border-radius: 6px; text-decoration: none;
+}
+.skip-link:focus { left: 8px; }
+
+/* Focus ben visibile su link, bottoni e campi */
+a:focus-visible, button:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid #97cec5; outline-offset: 3px;
+}
+
+/* Menu: su desktop resta in alto anche scorrendo, con sfondo sfocato */
+@media screen and (min-width:1050px) {
+  .fascia_menu {
+    position: fixed;
+    transition: background-color .3s ease, box-shadow .3s ease, backdrop-filter .3s ease;
+  }
+  .fascia_menu.is-scrolled {
+    background: rgba(20, 20, 20, .92);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 6px 24px rgba(0,0,0,.35);
+  }
+}
+
+/* Immagini: niente salti di layout e un leggero zoom sulle card */
+img { height: auto; }
+.swiper-slide img { transition: transform .6s ease; }
+.swiper-slide:hover img { transform: scale(1.05); }
+
+/* Pulsanti flottanti: chiama / scrivi / torna su */
+.gt-fab {
+  position: fixed; right: 18px; bottom: 18px; z-index: 90;
+  display: flex; flex-direction: column; gap: 10px; align-items: flex-end;
+}
+.gt-fab a, .gt-fab button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  width: 52px; height: 52px; border-radius: 999px; border: 0; cursor: pointer;
+  background: #97cec5; color: #141414; box-shadow: 0 6px 18px rgba(0,0,0,.35);
+  transition: transform .2s ease, opacity .3s ease, background-color .2s ease;
+  font: 600 14px/1 Montserrat, sans-serif; text-decoration: none;
+}
+.gt-fab a:hover, .gt-fab button:hover { transform: translateY(-2px); background: #b3ddd6; }
+.gt-fab svg { width: 24px; height: 24px; }
+.gt-fab .gt-top { background: #2b2b2b; color: #fff; opacity: 0; pointer-events: none; }
+.gt-fab .gt-top.show { opacity: 1; pointer-events: auto; }
+@media (min-width: 1050px) { .gt-fab .gt-call { display: none; } }
+
+/* Messaggio dei moduli */
+.gt-form-note {
+  font-size: 14px; line-height: 1.5; color: #d1d1d1;
+  background: rgba(151,206,197,.12); border-left: 3px solid #97cec5;
+  padding: 10px 14px; border-radius: 4px;
+}
+.gt-form-error { color: #ffb4b4; font-size: 14px; display: none; }
+.gt-form-error.show { display: block; }
+
+/* Chi preferisce meno animazioni */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
